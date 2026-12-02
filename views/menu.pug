@@ -1,0 +1,92 @@
+extends layout
+
+mixin price-list(items)
+  ul.price-list
+    each item in items
+      li
+        span.price-list__name= item.name
+        span.price-list__price= item.price
+
+block content
+  section.page-intro.section--dark
+    .container
+      h1 Our Menu
+      hr.divider
+      p Everything is made fresh each morning. Hungry already? Order online from UberEats, DoorDash or GrubHub.
+
+  section.section(aria-labelledby='donuts-title')
+    .container
+      h2#donuts-title Signature Donuts
+      p.section-sub Handcrafted fresh every morning
+      hr.divider
+      ul.menu-grid
+        each donut in menu.donuts
+          li.menu-item
+            h3.menu-item__header
+              span.menu-item__name= donut.name
+              span.menu-item__price= donut.price
+            p= donut.description
+
+      .callout
+        h3 Donut Holes
+        p
+          = menu.donutHoles.flavors
+          |  –
+          em= menu.donutHoles.note
+        ul.price-list
+          each option in menu.donutHoles.prices
+            li
+              span.price-list__name= option.size
+              span.price-list__price= option.price
+
+  section.section.section--dark(aria-labelledby='coffee-title')
+    .container
+      h2#coffee-title Coffee
+      p.section-sub Locally roasted beans. Always fresh.
+      hr.divider
+      table.coffee-table
+        caption.visually-hidden Coffee drinks with prices by size
+        thead
+          tr
+            th(scope='col') Drink
+            th(scope='col') Small
+            th(scope='col') Medium
+            th(scope='col') Large
+        tbody
+          each drink in menu.coffee
+            tr
+              th(scope='row')
+                = drink.name
+                span.coffee-table__desc= drink.description
+              td= drink.sm || 'N/A'
+              td= drink.md || 'N/A'
+              td= drink.lg || 'N/A'
+
+      h3.subhead Add-Ons
+      +price-list(menu.addOns)
+
+  section.section(aria-labelledby='more-title')
+    .container
+      h2#more-title Drinks and Bites
+      hr.divider
+      .grid.menu-columns
+        div
+          h3 Other Drinks
+          +price-list(menu.otherDrinks)
+        div
+          h3 Breakfast Bites
+          +price-list(menu.breakfast)
+
+  section.section.section--dark(aria-labelledby='menu-order-title')
+    .container.menu-cta
+      h2#menu-order-title Order Online
+      hr.divider
+      .hero__actions
+        a.btn(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer') UberEats
+        a.btn(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer') DoorDash
+        a.btn(href='https://www.grubhub.com/', target='_blank', rel='noopener noreferrer') GrubHub
+      p Catering available! Call
+        a(href='tel:5558675309') (555) 867-5309
+        |  or email
+        a(href='mailto:catering@downtowndonuts.com') catering@downtowndonuts.com
+        | .
