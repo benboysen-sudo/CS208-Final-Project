@@ -1,8 +1,272 @@
+/* style.css - base styles for Downtown Donuts.
+   Hand-written (no frameworks). Colors/fonts come from the variables in brand.css.
+   Layout is written for wider screens first; the phone/tablet media queries
+   are added in the responsive step. */
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Base typography ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-main);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--color-seasalt);
+  color: var(--color-black);
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-main);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.25rem; }
+
+p + p {
+  margin-top: var(--space-2);
 }
 
 a {
-  color: #00B7FF;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+/* "Downtown Donuts" in a heading or as decoration only */
+.brand-name {
+  font-family: var(--font-brand);
+  font-weight: 400;
+}
+
+em,
+blockquote {
+  font-style: italic;
+}
+
+/* ---------- Accessibility helpers ---------- */
+:focus-visible {
+  outline: 3px solid var(--color-saffron);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--color-dark-green);
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-saffron);
+  color: var(--color-black);
+  transform: translateY(-120%);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  transform: translateY(var(--space-1));
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Layout utilities ---------- */
+.container {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+.section {
+  padding-block: var(--space-5);
+}
+
+.section--dark {
+  background-color: var(--color-dark-green);
+  color: var(--color-seasalt);
+}
+
+.flex {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stack > * + * {
+  margin-top: var(--space-2);
+}
+
+/* Saffron divider line (used for dividing lines per the brand guide) */
+.divider {
+  height: 3px;
+  width: 6rem;
+  margin-block: var(--space-2);
+  border: 0;
+  background-color: var(--color-saffron);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--color-saffron);
+  border-radius: 999px;
+  background-color: var(--color-saffron);
+  color: var(--color-black);
+  font-family: var(--font-main);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+  background-color: transparent;
+  color: var(--color-saffron);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* On a light background, the hover state keeps dark text readable */
+.btn--on-light:hover {
+  background-color: var(--color-dark-green);
+  border-color: var(--color-dark-green);
+  color: var(--color-seasalt);
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--color-dark-green);
+  color: var(--color-seasalt);
+  border-bottom: 3px solid var(--color-saffron);
+}
+
+.site-logo img {
+  width: 8rem;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.site-nav a {
+  padding: var(--space-1) 0;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  border-bottom-color: var(--color-saffron);
+}
+
+/* The menu button is only needed on small screens (see responsive step) */
+.nav-toggle {
+  display: none;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  background-color: var(--color-dark-green);
+  color: var(--color-seasalt);
+  border-top: 3px solid var(--color-saffron);
+}
+
+.site-footer h2 {
+  margin-bottom: var(--space-1);
+  font-size: 1.125rem;
+  color: var(--color-saffron);
+}
+
+.site-footer address {
+  font-style: normal;
+}
+
+.site-footer li + li {
+  margin-top: 0.25rem;
+}
+
+.footer-note {
+  grid-column: 1 / -1;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-cool-gray);
+  text-align: center;
+  font-size: 0.875rem;
 }
