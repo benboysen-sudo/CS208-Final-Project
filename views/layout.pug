@@ -1,7 +1,53 @@
 doctype html
-html
+html(lang='en')
   head
-    title= title
+    meta(charset='utf-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1')
+    title= title ? title + ' | Downtown Donuts' : 'Downtown Donuts'
+    meta(name='description', content='Downtown Donuts: a family-owned donut and coffee shop serving the downtown community since 1992.')
+    link(rel='stylesheet', href='/stylesheets/brand.css')
     link(rel='stylesheet', href='/stylesheets/style.css')
+    script(src='/javascripts/nav.js', defer)
   body
-    block content
+    a.skip-link(href='#main') Skip to main content
+
+    header.site-header
+      a.site-logo(href='/')
+        img(src='/images/logo-saffron.png', alt='Downtown Donuts, since 1992. Go to the home page.')
+      button#nav-toggle.nav-toggle(type='button', aria-expanded='false', aria-controls='site-nav')
+        | Menu
+      nav#site-nav.site-nav(aria-label='Main')
+        ul
+          li
+            a(href='/', aria-current=(active === 'home' ? 'page' : false)) Home
+          li
+            a(href='/menu', aria-current=(active === 'menu' ? 'page' : false)) Menu
+          li
+            a(href='/about', aria-current=(active === 'about' ? 'page' : false)) About Us
+          li
+            a(href='/comments', aria-current=(active === 'comments' ? 'page' : false)) Comments
+
+    main#main
+      block content
+
+    footer.site-footer
+      section(aria-labelledby='footer-hours')
+        h2#footer-hours Open Daily
+        p Mon-Fri 6AM-6PM
+        p Sat-Sun 7AM-4PM
+      section(aria-labelledby='footer-order')
+        h2#footer-order Order Online
+        ul
+          li
+            a(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer') UberEats
+          li
+            a(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer') DoorDash
+          li
+            a(href='https://www.grubhub.com/', target='_blank', rel='noopener noreferrer') GrubHub
+      section(aria-labelledby='footer-visit')
+        h2#footer-visit Visit Us
+        address
+          | 123 Main Street, Downtown
+          br
+          a(href='tel:5558675309') (555) 867-5309
+      p.footer-note Downtown Donuts. Family-owned since 1992.
