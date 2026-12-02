@@ -1,0 +1,28 @@
+/* brand.css - Downtown Donuts brand tokens (from the Brand Guidelines PDF).
+   Loaded before style.css so every other stylesheet can use these variables. */
+
+/* Fonts: Italianno (name/decorative only) and Montserrat (headings + body).
+   Loaded from Google Fonts; only the styles the guidelines allow. */
+@import url('https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;1,400&display=swap');
+
+:root {
+  /* Colors */
+  --color-dark-green: #10291D; /* dark backgrounds / dark sections */
+  --color-saffron: #F7C64A;    /* dividers, decoration, logo on dark */
+  --color-seasalt: #F7F7F7;    /* backgrounds, text on colored backgrounds */
+  --color-black: #000000;      /* text on seasalt. Never a background. */
+  /* The guide prints Cool Gray with the same hex as Saffron (looks like a typo),
+     so this is a placeholder gray.*/
+  --color-cool-gray: #8A8F8B;
+
+  /* Typography */
+  --font-brand: 'Italianno', cursive;                       /* "Downtown Donuts" only */
+  --font-main: 'Montserrat', Arial, Helvetica, sans-serif;  /* headings + body, Regular */
+
+  /* Spacing scale (used by later stylesheets) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+}
