@@ -4,6 +4,7 @@ const { dbMiddleware} = require('./bin/db');
 
 
 const indexRouter = require('./routes/index');
+const menuRouter = require('./routes/menu');
 //add more handlers here
 
 const app = express();
@@ -18,6 +19,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(dbMiddleware);
 app.use('/', indexRouter);
+app.use('/menu', menuRouter);
 //add more routes here
 
 // catch 404 and forward to error handler

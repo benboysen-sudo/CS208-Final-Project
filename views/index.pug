@@ -1,5 +1,50 @@
 extends layout
 
 block content
-  h1 Downtown Donuts
-  p Landing page coming soon.
+  section.hero.section--dark(aria-labelledby='hero-title')
+    .container.hero__inner
+      p.hero__eyebrow Family-owned since 1992
+      h1#hero-title
+        span.brand-name Downtown Donuts
+      hr.divider
+      p.hero__tagline Handcrafted fresh every morning, and locally roasted coffee all day long.
+      .hero__actions
+        a.btn(href='/menu') See the Menu
+        a.btn(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer') Order on UberEats
+        a.btn(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer') Order on DoorDash
+        a.btn(href='https://www.grubhub.com/', target='_blank', rel='noopener noreferrer') Order on GrubHub
+
+  section.section(aria-labelledby='highlights-title')
+    .container
+      h2#highlights-title.section-title What We're Known For
+      hr.divider
+      .grid.grid--3
+        article.card
+          h3 Signature Donuts
+          p Our legendary Classic Glazed is light, fluffy and perfectly glazed. Try the Maple Bacon Bar or a Boston Cream if you're feeling adventurous.
+          a.btn.btn--on-light(href='/menu') Browse donuts
+        article.card
+          h3 Coffee Done Right
+          p Locally roasted beans, always fresh. Our Cold Brew is slow-steeped for 18 hours, smooth and bold.
+          a.btn.btn--on-light(href='/menu') Browse drinks
+        article.card
+          h3 Our Story
+          p We've been serving the downtown community since 1992. Learn how a small family shop became a neighborhood favorite.
+          a.btn.btn--on-light(href='/about') Read our story
+
+  section.section.section--dark(aria-labelledby='visit-title')
+    .container.visit
+      div
+        h2#visit-title Come Say Hello
+        hr.divider
+        p 123 Main Street, Downtown
+        p Mon-Fri 6AM-6PM
+        p Sat-Sun 7AM-4PM
+      div
+        h3 Can't make it in?
+        p Order for delivery or pickup through your favorite service, or call us at
+          a(href='tel:5558675309') (555) 867-5309
+          | .
+        p Catering is available. Email
+          a(href='mailto:catering@downtowndonuts.com') catering@downtowndonuts.com
+          | .
