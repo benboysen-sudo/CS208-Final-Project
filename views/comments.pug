@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  section.page-intro.section--dark
+    .container
+      h1 Customer Comments
+      hr.divider
+      p See what our neighbors are saying about Downtown Donuts.
+
+  section.section(aria-labelledby='comments-title')
+    .container
+      h2#comments-title What People Are Saying
+      hr.divider
+
+      if loadError
+        p.notice.notice--error(role='alert') Sorry, we couldn't load the comments right now. Please try again in a few minutes.
+      else if comments.length === 0
+        p.notice No comments yet. Check back soon!
+      else
+        ol.comment-list
+          each comment in comments
+            li
+              article.comment
+                header.comment__header
+                  h3.comment__name= comment.name
+                  time.comment__time(datetime=new Date(comment.created_at).toISOString())= new Date(comment.created_at).toLocaleString()
+                p= comment.message
