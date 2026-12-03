@@ -1,0 +1,42 @@
+extends layout
+
+block content
+  section.page-intro.section--dark
+    .container
+      h1 About Us
+      hr.divider
+      p A small, family-owned donut and coffee shop that has been serving the downtown community since 1992.
+
+  section.section(aria-labelledby='story-title')
+    .container.story
+      div
+        h2#story-title Our Story
+        hr.divider
+      div.stack
+        p Downtown Donuts started in 1992 with a simple idea: make great donuts and coffee, and treat everyone who walks in like a neighbor. Over the years that has not changed. We are still family-owned, still baking by hand, and still proud to call downtown home.
+        p Every morning we make our donuts fresh, starting with the Classic Glazed that put us on the map. Our coffee is brewed from locally roasted beans, so it is always fresh too.
+        p Whether you stop in for a quick coffee on the way to work, grab a dozen for the office, or sit down with friends on the weekend, we are glad you came.
+
+  section.section.section--dark(aria-labelledby='values-title')
+    .container
+      h2#values-title What We Care About
+      hr.divider
+      .grid.grid--3
+        article.card.card--dark
+          h3 Made Fresh
+          p Our donuts are handcrafted fresh every morning, because fresh makes all the difference.
+        article.card.card--dark
+          h3 Rooted Locally
+          p We roast locally, serve locally, and love being part of the downtown community.
+        article.card.card--dark
+          h3 Family First
+          p We are a family business, and we like to think every customer is part of the family.
+
+  section.section(aria-labelledby='about-cta-title')
+    .container.about-cta
+      h2#about-cta-title Come Visit Us
+      hr.divider
+      p 123 Main Street, Downtown. Open Mon-Fri 6AM-6PM and Sat-Sun 7AM-4PM.
+      .hero__actions
+        a.btn.btn--on-light(href='/menu') See the Menu
+        a.btn.btn--on-light(href='/comments') Leave a Comment
