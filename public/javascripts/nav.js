@@ -6,6 +6,10 @@
   var nav = document.getElementById('site-nav');
   if (!toggle || !nav) return;
 
+  // Tell the CSS that JavaScript is running. The collapsed mobile menu only
+  // applies then, so without JavaScript the links are still visible.
+  document.documentElement.classList.add('js');
+
   function setOpen(open) {
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
