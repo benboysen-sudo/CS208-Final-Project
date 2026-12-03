@@ -23,5 +23,5 @@ block content
               article.comment
                 header.comment__header
                   h3.comment__name= comment.name
-                  time.comment__time(datetime=new Date(comment.created_at).toISOString())= new Date(comment.created_at).toLocaleString()
+                  time.comment__time(datetime=comment.createdAtISO, title=comment.createdAtFull)= comment.timeAgo
                 p= comment.message

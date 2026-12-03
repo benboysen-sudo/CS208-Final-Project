@@ -1,5 +1,6 @@
 var express = require('express');
 var router = express.Router();
+var { formatComment } = require('../utils/formatComment');
 
 /* GET comments page: read stored comments from the database and render them. */
 router.get('/', function (req, res) {
@@ -20,7 +21,7 @@ router.get('/', function (req, res) {
       res.render('comments', {
         title: 'Comments',
         active: 'comments',
-        comments: results,
+        comments: results.map(function (row) { return formatComment(row); }),
         loadError: false
       });
     }

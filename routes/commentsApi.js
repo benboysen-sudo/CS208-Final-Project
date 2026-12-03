@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 var { validateComment } = require('../utils/validateComment');
+var { formatComment } = require('../utils/formatComment');
 
 var FRIENDLY_SERVER_ERROR = 'Sorry, something went wrong on our end. Please try again in a moment.';
 
@@ -33,7 +34,7 @@ router.post('/', function (req, res) {
             console.error('Error reading saved comment:', selectErr ? (selectErr.code || selectErr.message) : 'row missing');
             return res.status(503).json({ error: FRIENDLY_SERVER_ERROR });
           }
-          res.status(201).json({ comment: rows[0] });
+          res.status(201).json({ comment: formatComment(rows[0]) });
         }
       );
     }
