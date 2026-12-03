@@ -7,6 +7,7 @@ const indexRouter = require('./routes/index');
 const menuRouter = require('./routes/menu');
 const aboutRouter = require('./routes/about');
 const commentsRouter = require('./routes/comments');
+const commentsApiRouter = require('./routes/commentsApi');
 //add more handlers here
 
 const app = express();
@@ -24,6 +25,7 @@ app.use('/', indexRouter);
 app.use('/menu', menuRouter);
 app.use('/about', aboutRouter);
 app.use('/comments', commentsRouter);
+app.use('/api/comments', commentsApiRouter);
 //add more routes here
 
 // catch 404 and forward to error handler
@@ -33,6 +35,16 @@ app.use(function(req, res, next) {
 
 // error handler
 app.use(function(err, req, res, next) {
+  // API requests (e.g. malformed JSON) get a short JSON message, never a stack trace
+  if (req.originalUrl.startsWith('/api/')) {
+    const status = err.status || 500;
+    return res.status(status).json({
+      error: status < 500
+        ? 'That request could not be understood. Please check what you entered and try again.'
+        : 'Sorry, something went wrong on our end. Please try again in a moment.'
+    });
+  }
+
   // set locals, only providing error in development
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
