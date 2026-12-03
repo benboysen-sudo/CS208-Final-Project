@@ -445,3 +445,27 @@ blockquote {
 .menu-cta a:not(.btn) {
   color: var(--color-saffron);
 }
+
+/* ---------- About page ---------- */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-4);
+}
+
+.card--dark {
+  background-color: transparent;
+  border-color: var(--color-saffron);
+}
+
+.about-cta {
+  text-align: center;
+}
+
+.about-cta .divider {
+  margin-inline: auto;
+}
+
+.about-cta .hero__actions {
+  margin-top: var(--space-3);
+}
