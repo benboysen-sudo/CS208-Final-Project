@@ -1,5 +1,8 @@
 extends layout
 
+block scripts
+  script(src='/javascripts/comments.js', defer)
+
 block content
   section.page-intro.section--dark
     .container
@@ -7,17 +10,33 @@ block content
       hr.divider
       p See what our neighbors are saying about Downtown Donuts.
 
-  section.section(aria-labelledby='comments-title')
+  section.section(aria-labelledby='form-title')
     .container
+      h2#form-title Leave a Comment
+      hr.divider
+      form#comment-form.comment-form(novalidate)
+        .form-field
+          label(for='comment-name') Name
+          input#comment-name(type='text', name='name', autocomplete='name', aria-describedby='comment-name-error')
+          p#comment-name-error.field-error(hidden)
+        .form-field
+          label(for='comment-message') Comment
+          textarea#comment-message(name='message', rows='4', aria-describedby='comment-message-error')
+          p#comment-message-error.field-error(hidden)
+        button#comment-submit.btn.btn--on-light(type='submit') Post Comment
+        p#comment-form-status.form-status(role='status', aria-live='polite', hidden)
+
+  section.section(aria-labelledby='comments-title')
+    #comments-feed.container(data-page=(pagination ? pagination.page : 1))
       h2#comments-title What People Are Saying
       hr.divider
 
       if loadError
         p.notice.notice--error(role='alert') Sorry, we couldn't load the comments right now. Please try again in a few minutes.
-      else if comments.length === 0
-        p.notice No comments yet. Check back soon!
       else
-        ol.comment-list
+        if comments.length === 0
+          p#no-comments.notice No comments yet. Be the first to leave one!
+        ol#comment-list.comment-list
           each comment in comments
             li
               article.comment
