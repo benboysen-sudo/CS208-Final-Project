@@ -28,7 +28,7 @@ html(lang='en')
           li
             a(href='/comments', aria-current=(active === 'comments' ? 'page' : false)) Comments
 
-    main#main
+    main#main(tabindex='-1')
       block content
 
     footer.site-footer
@@ -40,11 +40,17 @@ html(lang='en')
         h2#footer-order Order Online
         ul
           li
-            a(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer') UberEats
+            a(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer')
+              | UberEats
+              span.visually-hidden  (opens in a new tab)
           li
-            a(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer') DoorDash
+            a(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer')
+              | DoorDash
+              span.visually-hidden  (opens in a new tab)
           li
-            a(href='https://www.grubhub.com/', target='_blank', rel='noopener noreferrer') GrubHub
+            a(href='https://www.grubhub.com/', target='_blank', rel='noopener noreferrer')
+              | GrubHub
+              span.visually-hidden  (opens in a new tab)
       section(aria-labelledby='footer-visit')
         h2#footer-visit Visit Us
         address

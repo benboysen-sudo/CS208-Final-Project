@@ -718,3 +718,9 @@ blockquote {
 .char-counter--over {
   font-weight: 700;
 }
+
+/* ---------- Accessibility ---------- */
+/* <main> can receive focus from the skip link; no outline needed on the whole page */
+main:focus {
+  outline: none;
+}

@@ -10,9 +10,15 @@ block content
       p.hero__tagline Handcrafted fresh every morning, and locally roasted coffee all day long.
       .hero__actions
         a.btn(href='/menu') See the Menu
-        a.btn(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer') Order on UberEats
-        a.btn(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer') Order on DoorDash
-        a.btn(href='https://www.grubhub.com/', target='_blank', rel='noopener noreferrer') Order on GrubHub
+        a.btn(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer')
+          | Order on UberEats
+          span.visually-hidden  (opens in a new tab)
+        a.btn(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer')
+          | Order on DoorDash
+          span.visually-hidden  (opens in a new tab)
+        a.btn(href='https://www.grubhub.com/', target='_blank', rel='noopener noreferrer')
+          | Order on GrubHub
+          span.visually-hidden  (opens in a new tab)
 
   section.section(aria-labelledby='highlights-title')
     .container
