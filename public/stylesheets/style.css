@@ -627,3 +627,26 @@ blockquote {
   border-color: var(--color-dark-green);
   border-left: 4px solid var(--color-dark-green);
 }
+
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  max-width: 45rem;
+  margin-top: var(--space-3);
+}
+
+.pagination__status {
+  margin: 0;
+}
+
+/* A "button" that is not clickable (first page has no Previous, last has no Next) */
+.btn--disabled {
+  background-color: transparent;
+  border-color: var(--color-cool-gray);
+  color: var(--color-cool-gray);
+  cursor: not-allowed;
+}

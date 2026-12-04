@@ -25,3 +25,15 @@ block content
                   h3.comment__name= comment.name
                   time.comment__time(datetime=comment.createdAtISO, title=comment.createdAtFull)= comment.timeAgo
                 p= comment.message
+
+        if pagination.totalPages > 1
+          nav.pagination(aria-label='Comments pages')
+            if pagination.page > 1
+              a.btn.btn--on-light(href='/comments?page=' + (pagination.page - 1), rel='prev') Previous
+            else
+              span.btn.btn--disabled(aria-disabled='true') Previous
+            p.pagination__status Page #{pagination.page} of #{pagination.totalPages}
+            if pagination.page < pagination.totalPages
+              a.btn.btn--on-light(href='/comments?page=' + (pagination.page + 1), rel='next') Next
+            else
+              span.btn.btn--disabled(aria-disabled='true') Next
