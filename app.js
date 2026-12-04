@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const createError = require('http-errors');
 const { dbMiddleware} = require('./bin/db');
 
 
@@ -45,13 +46,15 @@ app.use(function(err, req, res, next) {
     });
   }
 
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
+  // Visitors only ever see a friendly page (see views/error.pug).
+  // The real error goes to the server console for us to read.
+  const status = err.status || 500;
+  if (status >= 500) {
+    console.error('Unhandled error:', err);
+  }
 
-  // render the error page
-  res.status(err.status || 500);
-  res.render('error');
+  res.status(status);
+  res.render('error', { title: status === 404 ? 'Page Not Found' : 'Something Went Wrong', status: status });
 });
 
 module.exports = app;
