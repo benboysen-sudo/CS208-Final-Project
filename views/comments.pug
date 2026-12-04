@@ -21,7 +21,9 @@ block content
           p#comment-name-error.field-error(hidden)
         .form-field
           label(for='comment-message') Comment
-          textarea#comment-message(name='message', rows='4', aria-describedby='comment-message-error')
+          textarea#comment-message(name='message', rows='4', data-max-length=limits.message, aria-describedby='comment-counter comment-message-error')
+          p#comment-counter.char-counter(aria-hidden='true') 0 / #{limits.message}
+          p#comment-limit-notice.visually-hidden(role='status')
           p#comment-message-error.field-error(hidden)
         button#comment-submit.btn.btn--on-light(type='submit') Post Comment
         p#comment-form-status.form-status(role='status', aria-live='polite', hidden)

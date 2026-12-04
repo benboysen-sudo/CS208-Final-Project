@@ -2,6 +2,14 @@ var express = require('express');
 var router = express.Router();
 var { formatComment } = require('../utils/formatComment');
 var { COMMENTS_PER_PAGE, getTotalPages, getPageNumber } = require('../utils/pagination');
+var { MAX_NAME_LENGTH, MAX_MESSAGE_LENGTH } = require('../utils/validateComment');
+
+// Make the length limits available to the template, so the character counter
+// uses the same numbers the server enforces (one source of truth).
+router.use(function (req, res, next) {
+  res.locals.limits = { name: MAX_NAME_LENGTH, message: MAX_MESSAGE_LENGTH };
+  next();
+});
 
 function renderError(res) {
   return res.status(503).render('comments', {

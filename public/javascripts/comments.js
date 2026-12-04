@@ -21,6 +21,36 @@
     message: { input: messageInput, error: document.getElementById('comment-message-error') }
   };
 
+  var counter = document.getElementById('comment-counter');
+  var limitNotice = document.getElementById('comment-limit-notice');
+  var maxLength = Number(messageInput.getAttribute('data-max-length')) || 500;
+  var wasOverLimit = false;
+
+  // Live character count. The textarea has no maxlength on purpose: a visitor
+  // can still paste too much text, the counter warns them, and the server is
+  // the one that actually enforces the limit.
+  function updateCounter() {
+    var length = messageInput.value.length;
+    var over = length - maxLength;
+    if (over > 0) {
+      counter.textContent = length + ' / ' + maxLength + ' (' + over + ' over the limit)';
+      counter.classList.add('char-counter--over');
+    } else {
+      counter.textContent = length + ' / ' + maxLength;
+      counter.classList.remove('char-counter--over');
+    }
+
+    // Tell screen readers only when the over/under state changes, not on every key
+    if ((over > 0) !== wasOverLimit) {
+      wasOverLimit = over > 0;
+      limitNotice.textContent = wasOverLimit
+        ? 'Your comment is over the ' + maxLength + ' character limit.'
+        : 'Your comment is within the character limit.';
+    }
+  }
+
+  messageInput.addEventListener('input', updateCounter);
+
   var COMMENTS_PER_PAGE = 10;
   var REQUEST_TIMEOUT_MS = 10000;
   var isSubmitting = false;
@@ -171,6 +201,7 @@
       .then(function (result) {
         if (result.ok && result.data.comment) {
           form.reset();
+          updateCounter(); // reset() does not fire an input event
           showStatus('Thanks! Your comment was posted.', 'success');
           addCommentToPage(result.data.comment);
         } else if (result.status === 400 && result.data.errors) {

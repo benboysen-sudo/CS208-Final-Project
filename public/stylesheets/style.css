@@ -706,3 +706,15 @@ blockquote {
   border-left-color: var(--color-dark-green);
   font-weight: 700;
 }
+
+/* Character counter under the comment box */
+.char-counter {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+/* Over the limit: bold, and the text also says how far over (not color alone) */
+.char-counter--over {
+  font-weight: 700;
+}
